@@ -188,6 +188,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: NumberConstructor;
         default: number;
     };
+    mobileSwipeHistory: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
 }>, {
     clear: typeof clearSelection;
     getValues: () => {
@@ -343,6 +347,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: NumberConstructor;
         default: number;
     };
+    mobileSwipeHistory: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
 }>> & Readonly<{
     onSelected?: ((payload: {
         start: number;
@@ -392,6 +400,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     extraDayText: (day: CalendarDay) => string;
     i18n: Partial<I18nDictionary>;
     mobileMonths: number;
+    mobileSwipeHistory: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
 declare const _default: typeof __VLS_export;

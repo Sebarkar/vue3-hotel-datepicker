@@ -133,6 +133,7 @@ const props = defineProps({
   extraDayText: { type: Function as PropType<(day: CalendarDay) => string>, default: undefined },
   i18n: { type: Object as PropType<Partial<I18nDictionary>>, default: () => ({}) },
   mobileMonths: { type: Number, default: 12 },
+  mobileSwipeHistory: { type: Boolean, default: false },
 });
 
 const emit = defineEmits<{
@@ -162,6 +163,8 @@ const hoveredDate = ref<Date | null>(null);
 const focusedDayKey = ref("");
 const selectionError = ref("");
 const viewStart = ref(startOfMonth(new Date()));
+const monthsViewport = ref<HTMLElement | null>(null);
+const mobileWindowStart = ref<Date | null>(null);
 const popup = ref({ show: false, top: 0, left: 0, width: 0, count: 0, error: false });
 
 const messages = computed<I18nDictionary>(() => ({
@@ -188,13 +191,16 @@ const selectedNights = computed(() => selectedStart.value && selectedEnd.value
   ? calendarDayDifference(selectedStart.value, selectedEnd.value)
   : 0);
 const mobileMonthCount = computed(() => Math.min(24, Math.max(2, Math.trunc(props.mobileMonths) || 12)));
+const swipeHistoryEnabled = computed(() => props.mobileSwipeHistory && isMobileLayout.value && !props.showSingleMonth);
+const firstRenderedMonth = computed(() => (swipeHistoryEnabled.value ? mobileWindowStart.value : null) ?? viewStart.value);
 const renderedMonthCount = computed(() => {
   if (props.showSingleMonth) return 1;
   if (isMobileLayout.value) {
     const maximum = maxDateValue.value;
+    const count = mobileMonthCount.value + monthDifference(firstRenderedMonth.value, viewStart.value);
     return maximum
-      ? Math.max(1, Math.min(mobileMonthCount.value, monthDifference(viewStart.value, maximum) + 1))
-      : mobileMonthCount.value;
+      ? Math.max(1, Math.min(count, monthDifference(firstRenderedMonth.value, maximum) + 1))
+      : count;
   }
   const desktopCount = props.showSingleMonth ? 1 : 2;
   const maximum = maxDateValue.value;
@@ -202,7 +208,7 @@ const renderedMonthCount = computed(() => {
 });
 const calendarMonths = computed<CalendarMonth[]>(() => Array.from(
   { length: renderedMonthCount.value },
-  (_, index) => buildMonth(addCalendarMonths(viewStart.value, index), index),
+  (_, index) => buildMonth(addCalendarMonths(firstRenderedMonth.value, index), index),
 ));
 const canMoveToPreviousMonth = computed(() => endOfMonth(addCalendarMonths(viewStart.value, -1)).getTime() >= minDateValue.value.getTime());
 const canMoveToNextMonth = computed(() => {
@@ -530,6 +536,37 @@ function scrollToMonth(index: number): void {
   monthElements.value[index]?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
 }
 
+function earlierMonthsCount(before: Date): number {
+  return Math.max(0, Math.min(mobileMonthCount.value, monthDifference(minDateValue.value, before)));
+}
+
+async function resetMobileScroll(): Promise<void> {
+  if (!swipeHistoryEnabled.value) return;
+  const anchor = viewStart.value;
+  const earlierMonths = earlierMonthsCount(anchor);
+  mobileWindowStart.value = addCalendarMonths(anchor, -earlierMonths);
+  await nextTick();
+  const viewport = monthsViewport.value;
+  const month = monthElements.value[earlierMonths];
+  if (!viewport || !month || !swipeHistoryEnabled.value || viewStart.value !== anchor) return;
+  const top = viewport.scrollTop + month.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+  viewport.scrollTo({ top, behavior: "instant" });
+}
+
+async function prependEarlierMonths(): Promise<void> {
+  const viewport = monthsViewport.value;
+  const first = monthElements.value[0];
+  if (!swipeHistoryEnabled.value || !viewport || !first || viewport.scrollTop > 1) return;
+  const earlierMonths = earlierMonthsCount(firstRenderedMonth.value);
+  if (!earlierMonths) return;
+  const topBefore = first.getBoundingClientRect().top;
+  mobileWindowStart.value = addCalendarMonths(firstRenderedMonth.value, -earlierMonths);
+  await nextTick();
+  if (monthsViewport.value !== viewport || !first.isConnected) return;
+  const top = viewport.scrollTop + first.getBoundingClientRect().top - topBefore;
+  viewport.scrollTo({ top, behavior: "instant" });
+}
+
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -566,8 +603,11 @@ function preserveDayInMonth(date: Date, monthDelta: number): Date {
 
 async function focusDate(date: Date): Promise<void> {
   if (!isWithinBounds(date)) return;
-  const lastMonth = addCalendarMonths(viewStart.value, renderedMonthCount.value - 1);
-  if (monthDifference(viewStart.value, date) < 0 || monthDifference(date, lastMonth) < 0) viewStart.value = startOfMonth(date);
+  const lastMonth = addCalendarMonths(firstRenderedMonth.value, renderedMonthCount.value - 1);
+  if (monthDifference(firstRenderedMonth.value, date) < 0 || monthDifference(date, lastMonth) < 0) {
+    viewStart.value = startOfMonth(date);
+    void resetMobileScroll();
+  }
   focusedDayKey.value = dateKey(date);
   await nextTick();
   root.value?.querySelector<HTMLElement>(`[data-date="${dateKey(date)}"]`)?.focus();
@@ -585,6 +625,7 @@ function syncSelectionFromProps(): void {
   }
   const anchor = selectedStart.value && isWithinBounds(selectedStart.value) ? selectedStart.value : minDateValue.value;
   viewStart.value = startOfMonth(anchor);
+  void resetMobileScroll();
   focusedDayKey.value = dateKey(anchor);
   selectionError.value = "";
 }
@@ -607,6 +648,7 @@ watch(
   { deep: true, immediate: true },
 );
 watch(() => props.singleMonthBreakpoint, updateResponsiveLayout);
+watch(swipeHistoryEnabled, resetMobileScroll);
 onBeforeUpdate(() => { monthElements.value = []; });
 onMounted(() => {
   updateResponsiveLayout();
@@ -640,6 +682,7 @@ defineExpose({
     selectedStart.value = compareDates(nextStart, nextEnd) <= 0 ? nextStart : nextEnd;
     selectedEnd.value = compareDates(nextStart, nextEnd) <= 0 ? nextEnd : nextStart;
     viewStart.value = startOfMonth(selectedStart.value);
+    void resetMobileScroll();
     emitSelectionChange();
     return true;
   },
@@ -687,7 +730,7 @@ defineExpose({
       </button>
     </div>
 
-    <div class="h-datepicker__months h_datepicker_months" :aria-label="lang('aria-application')">
+    <div ref="monthsViewport" class="h-datepicker__months h_datepicker_months" :aria-label="lang('aria-application')" @scroll.passive="prependEarlierMonths">
       <article
         v-for="(month, index) in calendarMonths"
         :key="month.id"

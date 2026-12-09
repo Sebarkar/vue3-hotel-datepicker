@@ -149,14 +149,14 @@ var E = [
 	}
 }, M = function(e) {
 	return e - 1;
-}, N = [null, _], P = [null, x], ae = [
+}, ae = [null, _], N = [null, x], P = [
 	"isPm",
 	x,
 	function(e, t) {
 		var n = e.toLowerCase();
 		return n === t.amPm[0] ? 0 : n === t.amPm[1] ? 1 : null;
 	}
-], oe = [
+], F = [
 	"timezoneOffset",
 	"[^\\s]*?[\\+\\-]\\d\\d:?\\d\\d|[^\\s]*?Z?",
 	function(e) {
@@ -167,7 +167,7 @@ var E = [
 		}
 		return 0;
 	}
-], se = {
+], oe = {
 	D: ["day", _],
 	DD: ["day", v],
 	Do: [
@@ -229,10 +229,10 @@ var E = [
 		}
 	],
 	SSS: ["millisecond", y],
-	d: N,
-	dd: N,
-	ddd: P,
-	dddd: P,
+	d: ae,
+	dd: ae,
+	ddd: N,
+	dddd: N,
 	MMM: [
 		"month",
 		x,
@@ -243,11 +243,11 @@ var E = [
 		x,
 		w("monthNames")
 	],
-	a: ae,
-	A: ae,
-	ZZ: oe,
-	Z: oe
-}, ce = {
+	a: P,
+	A: P,
+	ZZ: F,
+	Z: F
+}, se = {
 	default: "ddd MMM DD YYYY HH:mm:ss",
 	shortDate: "M/D/YY",
 	mediumDate: "MMM D, YYYY",
@@ -258,9 +258,9 @@ var E = [
 	shortTime: "HH:mm",
 	mediumTime: "HH:mm:ss",
 	longTime: "HH:mm:ss.SSS"
-}, le = function(e, t, n) {
-	if (t === void 0 && (t = ce.default), n === void 0 && (n = {}), typeof e == "number" && (e = new Date(e)), Object.prototype.toString.call(e) !== "[object Date]" || isNaN(e.getTime())) throw Error("Invalid Date pass to format");
-	t = ce[t] || t;
+}, ce = function(e, t, n) {
+	if (t === void 0 && (t = se.default), n === void 0 && (n = {}), typeof e == "number" && (e = new Date(e)), Object.prototype.toString.call(e) !== "[object Date]" || isNaN(e.getTime())) throw Error("Invalid Date pass to format");
+	t = se[t] || t;
 	var r = [];
 	t = t.replace(S, function(e, t) {
 		return r.push(t), "@@@";
@@ -272,9 +272,9 @@ var E = [
 		return r.shift();
 	});
 };
-function ue(e, t, n) {
+function le(e, t, n) {
 	if (n === void 0 && (n = {}), typeof t != "string") throw Error("Invalid format in fecha parse");
-	if (t = ce[t] || t, e.length > 1e3) return null;
+	if (t = se[t] || t, e.length > 1e3) return null;
 	var r = {
 		year: (/* @__PURE__ */ new Date()).getFullYear(),
 		month: 0,
@@ -289,7 +289,7 @@ function ue(e, t, n) {
 		return a.push(A(t)), "@@@";
 	}), s = {}, c = {};
 	o = A(o).replace(re, function(e) {
-		var t = se[e], n = t[0], r = t[1], a = t[3];
+		var t = oe[e], n = t[0], r = t[1], a = t[3];
 		if (s[n]) throw Error("Invalid format. " + n + " specified twice in format");
 		return s[n] = !0, a && (c[a] = !0), i.push(t), "(" + r + ")";
 	}), Object.keys(c).forEach(function(e) {
@@ -320,15 +320,15 @@ function ue(e, t, n) {
 }
 //#endregion
 //#region src/components/Vue3HotelDatePicker.vue?vue&type=script&setup=true&lang.ts
-var de = ["aria-label"], fe = ["aria-label"], pe = ["aria-label"], me = ["aria-labelledby"], he = { class: "h-datepicker__month-header h_datepicker_month_control_panel" }, ge = [
+var ue = ["aria-label"], de = ["aria-label"], fe = ["aria-label"], pe = ["aria-labelledby"], me = { class: "h-datepicker__month-header h_datepicker_month_control_panel" }, he = [
 	"disabled",
 	"aria-label",
 	"onClick"
-], _e = ["id"], ve = [
+], ge = ["id"], _e = [
 	"disabled",
 	"aria-label",
 	"onClick"
-], ye = ["aria-labelledby"], be = ["aria-selected"], xe = [
+], ve = ["aria-labelledby"], ye = ["aria-selected"], be = [
 	"aria-disabled",
 	"tabindex",
 	"data-date",
@@ -336,14 +336,14 @@ var de = ["aria-label"], fe = ["aria-label"], pe = ["aria-label"], me = ["aria-l
 	"onClick",
 	"onKeydown",
 	"onPointerenter"
-], Se = {
+], xe = {
 	key: 0,
 	class: "h-datepicker__extra-text"
-}, Ce = {
+}, Se = {
 	key: 1,
 	class: "h-datepicker__day-placeholder",
 	"aria-hidden": "true"
-}, we = /* @__PURE__ */ ((e, t) => {
+}, Ce = /* @__PURE__ */ ((e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
@@ -526,6 +526,10 @@ var de = ["aria-label"], fe = ["aria-label"], pe = ["aria-label"], me = ["aria-l
 		mobileMonths: {
 			type: Number,
 			default: 12
+		},
+		mobileSwipeHistory: {
+			type: Boolean,
+			default: !1
 		}
 	},
 	emits: [
@@ -616,196 +620,196 @@ var de = ["aria-label"], fe = ["aria-label"], pe = ["aria-label"], me = ["aria-l
 			"same-day": "Check-out must be after check-in",
 			multiple: "The stay must be a multiple of %d nights",
 			unavailable: "This date range is not available"
-		}, y = o, b = _, x = p(null), S = `h-datepicker-${s()?.uid ?? "standalone"}`, C = p([]), w = p(!1), T = p(null), E = p(null), D = p(null), O = p(""), k = p(""), A = p(W(/* @__PURE__ */ new Date())), j = p({
+		}, y = o, b = _, x = p(null), S = `h-datepicker-${s()?.uid ?? "standalone"}`, C = p([]), w = p(!1), T = p(null), E = p(null), D = p(null), O = p(""), k = p(""), A = p(G(/* @__PURE__ */ new Date())), j = p(null), ie = p(null), M = p({
 			show: !1,
 			top: 0,
 			left: 0,
 			width: 0,
 			count: 0,
 			error: !1
-		}), ie = t(() => ({
+		}), ae = t(() => ({
 			...v,
 			"day-names-short": y.weekDays,
 			"month-names": y.monthNames,
 			...y.i18n
-		})), M = t(() => ({
-			dayNamesShort: R("day-names-short", 7),
-			dayNames: R("day-names", 7),
-			monthNamesShort: R("month-names-short", 12),
-			monthNames: R("month-names", 12)
-		})), N = t(() => B(y.minDate) ?? B(/* @__PURE__ */ new Date())), P = t(() => B(y.maxDate)), ae = t(() => U(y.disabledDates || [])), oe = t(() => U(y.noCheckInDates)), se = t(() => U(y.noCheckOutDates)), ce = t(() => U(y.daysWithExtraText)), we = t(() => H(B(/* @__PURE__ */ new Date()))), Te = t(() => T.value && E.value ? je(T.value, E.value) : 0), Ee = t(() => Math.min(24, Math.max(2, Math.trunc(y.mobileMonths) || 12))), F = t(() => {
+		})), N = t(() => ({
+			dayNamesShort: B("day-names-short", 7),
+			dayNames: B("day-names", 7),
+			monthNamesShort: B("month-names-short", 12),
+			monthNames: B("month-names", 12)
+		})), P = t(() => H(y.minDate) ?? H(/* @__PURE__ */ new Date())), F = t(() => H(y.maxDate)), oe = t(() => Me(y.disabledDates || [])), se = t(() => Me(y.noCheckInDates)), Ce = t(() => Me(y.noCheckOutDates)), we = t(() => Me(y.daysWithExtraText)), Te = t(() => W(H(/* @__PURE__ */ new Date()))), Ee = t(() => T.value && E.value ? Pe(T.value, E.value) : 0), De = t(() => Math.min(24, Math.max(2, Math.trunc(y.mobileMonths) || 12))), I = t(() => y.mobileSwipeHistory && w.value && !y.showSingleMonth), L = t(() => (I.value ? ie.value : null) ?? A.value), Oe = t(() => {
 			if (y.showSingleMonth) return 1;
 			if (w.value) {
-				let e = P.value;
-				return e ? Math.max(1, Math.min(Ee.value, q(A.value, e) + 1)) : Ee.value;
+				let e = F.value, t = De.value + J(L.value, A.value);
+				return e ? Math.max(1, Math.min(t, J(L.value, e) + 1)) : t;
 			}
-			let e = y.showSingleMonth ? 1 : 2, t = P.value;
-			return t ? Math.max(1, Math.min(e, q(A.value, t) + 1)) : e;
-		}), I = t(() => Array.from({ length: F.value }, (e, t) => ze(K(A.value, t), t))), De = t(() => Ae(K(A.value, -1)).getTime() >= N.value.getTime()), Oe = t(() => {
-			let e = P.value;
-			return !e || K(A.value, 1).getTime() <= W(e).getTime();
-		}), ke = t(() => {
+			let e = y.showSingleMonth ? 1 : 2, t = F.value;
+			return t ? Math.max(1, Math.min(e, J(A.value, t) + 1)) : e;
+		}), R = t(() => Array.from({ length: Oe.value }, (e, t) => Ue(q(L.value, t), t))), ke = t(() => Ne(q(A.value, -1)).getTime() >= P.value.getTime()), Ae = t(() => {
+			let e = F.value;
+			return !e || q(A.value, 1).getTime() <= G(e).getTime();
+		}), je = t(() => {
 			if (k.value) return k.value;
 			if (T.value && E.value) {
-				let e = Te.value === 1 ? L("night") : L("nights");
-				return `${L("selected")} ${V(T.value)}${y.separator}${V(E.value)} · ${Te.value} ${e}`;
+				let e = Ee.value === 1 ? z("night") : z("nights");
+				return `${z("selected")} ${U(T.value)}${y.separator}${U(E.value)} · ${Ee.value} ${e}`;
 			}
-			return T.value ? Q("select-checkout") : L("info-default");
+			return T.value ? Q("select-checkout") : z("info-default");
 		});
-		function L(e) {
-			let t = ie.value[e];
+		function z(e) {
+			let t = ae.value[e];
 			return typeof t == "string" ? t : "";
 		}
-		function R(e, t) {
-			let n = ie.value[e], r = v[e];
+		function B(e, t) {
+			let n = ae.value[e], r = v[e];
 			return Array.isArray(n) && n.length === t ? n : Array.isArray(r) ? r : [];
 		}
-		function z(e, t, n = "%s") {
+		function V(e, t, n = "%s") {
 			return e.replace(n, String(t));
 		}
-		function B(e, t = y.format) {
+		function H(e, t = y.format) {
 			if (e === !1 || e == null || e === "") return null;
 			let n;
-			return n = e instanceof Date ? new Date(e.getTime()) : typeof e == "number" ? new Date(e) : ue(e, t, M.value) ?? ue(e, "YYYY-MM-DD", M.value), !n || Number.isNaN(n.getTime()) ? null : new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12);
+			return n = e instanceof Date ? new Date(e.getTime()) : typeof e == "number" ? new Date(e) : le(e, t, N.value) ?? le(e, "YYYY-MM-DD", N.value), !n || Number.isNaN(n.getTime()) ? null : new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12);
 		}
-		function V(e, t = y.format) {
-			let n = B(e);
-			return n ? le(n, t, M.value) : "";
+		function U(e, t = y.format) {
+			let n = H(e);
+			return n ? ce(n, t, N.value) : "";
 		}
-		function H(e) {
+		function W(e) {
 			let t = String(e.getMonth() + 1).padStart(2, "0"), n = String(e.getDate()).padStart(2, "0");
 			return `${e.getFullYear()}-${t}-${n}`;
 		}
-		function U(e) {
-			return new Set(e.map((e) => B(e)).filter((e) => !!e).map(H));
+		function Me(e) {
+			return new Set(e.map((e) => H(e)).filter((e) => !!e).map(W));
 		}
-		function W(e) {
+		function G(e) {
 			return new Date(e.getFullYear(), e.getMonth(), 1, 12);
 		}
-		function Ae(e) {
+		function Ne(e) {
 			return new Date(e.getFullYear(), e.getMonth() + 1, 0, 12);
 		}
-		function G(e, t) {
+		function K(e, t) {
 			return new Date(e.getFullYear(), e.getMonth(), e.getDate() + t, 12);
 		}
-		function K(e, t) {
+		function q(e, t) {
 			return new Date(e.getFullYear(), e.getMonth() + t, 1, 12);
 		}
-		function q(e, t) {
+		function J(e, t) {
 			return (t.getFullYear() - e.getFullYear()) * 12 + t.getMonth() - e.getMonth();
 		}
-		function J(e) {
+		function Y(e) {
 			return Math.floor(Date.UTC(e.getFullYear(), e.getMonth(), e.getDate()) / 864e5);
 		}
-		function je(e, t) {
-			return Math.abs(J(t) - J(e));
+		function Pe(e, t) {
+			return Math.abs(Y(t) - Y(e));
 		}
-		function Y(e, t) {
-			return J(e) - J(t);
+		function X(e, t) {
+			return Y(e) - Y(t);
 		}
-		function X(e) {
-			if (Y(e, N.value) < 0) return !1;
-			let t = P.value;
-			return !t || Y(e, t) <= 0;
+		function Fe(e) {
+			if (X(e, P.value) < 0) return !1;
+			let t = F.value;
+			return !t || X(e, t) <= 0;
 		}
-		function Me(e, t) {
+		function Ie(e, t) {
 			let n = e.getDay(), r = [
-				R("day-names-short", 7)[n],
-				R("day-names", 7)[n],
+				B("day-names-short", 7)[n],
+				B("day-names", 7)[n],
 				v["day-names-short"][n],
 				v["day-names"][n]
 			].map((e) => e.toLocaleLowerCase());
 			return t.some((e) => r.includes(String(e).toLocaleLowerCase()));
 		}
-		function Ne(e) {
-			return ae.value.has(H(e)) || Me(e, y.disabledDaysOfWeek);
+		function Le(e) {
+			return oe.value.has(W(e)) || Ie(e, y.disabledDaysOfWeek);
 		}
-		function Pe(e) {
-			return Ne(e) || oe.value.has(H(e)) || Me(e, y.noCheckInDaysOfWeek);
+		function Re(e) {
+			return Le(e) || se.value.has(W(e)) || Ie(e, y.noCheckInDaysOfWeek);
 		}
-		function Fe(e) {
-			return se.value.has(H(e)) || Me(e, y.noCheckOutDaysOfWeek);
+		function ze(e) {
+			return Ce.value.has(W(e)) || Ie(e, y.noCheckOutDaysOfWeek);
 		}
-		function Ie(e) {
-			return X(e) && !Pe(e);
+		function Be(e) {
+			return Fe(e) && !Re(e);
 		}
 		function Z(e, t) {
-			let n = Y(e, t) <= 0 ? e : t, r = n === e ? t : e;
-			if (!Ie(n) || !X(r)) return Q("unavailable");
-			if (y.selectForward && Y(t, e) < 0) return Q("forward-only");
-			if (Fe(r)) return Q("checkout-disabled");
-			let i = je(n, r);
+			let n = X(e, t) <= 0 ? e : t, r = n === e ? t : e;
+			if (!Be(n) || !Fe(r)) return Q("unavailable");
+			if (y.selectForward && X(t, e) < 0) return Q("forward-only");
+			if (ze(r)) return Q("checkout-disabled");
+			let i = Pe(n, r);
 			if (i === 0) return Q("same-day");
 			if (i < Math.max(1, y.minNights)) return Q("min", y.minNights);
 			if (y.maxNights > 0 && i > y.maxNights) return Q("max", y.maxNights);
 			if (y.minNightsMultiple && i % Math.max(1, y.minNights) !== 0) return Q("multiple", y.minNights);
-			for (let e = G(n, 1); Y(e, r) <= 0; e = G(e, 1)) if (Ne(e) && !(y.enableCheckout && Y(e, r) === 0)) return Q("unavailable");
+			for (let e = K(n, 1); X(e, r) <= 0; e = K(e, 1)) if (Le(e) && !(y.enableCheckout && X(e, r) === 0)) return Q("unavailable");
 			return "";
 		}
 		function Q(e, t) {
-			return e === "min" ? z(L(t === 1 ? "error-less" : "error-less-plural"), t ?? 1, "%d") : e === "max" ? z(L(t === 1 ? "error-more" : "error-more-plural"), t ?? 1, "%d") : e === "checkout-disabled" ? L("checkout-disabled") : e === "select-checkout" ? L("select-checkout") : e === "forward-only" ? L("forward-only") : e === "same-day" ? L("same-day") : e === "multiple" ? z(L("multiple"), t ?? 1, "%d") : L("unavailable");
+			return e === "min" ? V(z(t === 1 ? "error-less" : "error-less-plural"), t ?? 1, "%d") : e === "max" ? V(z(t === 1 ? "error-more" : "error-more-plural"), t ?? 1, "%d") : e === "checkout-disabled" ? z("checkout-disabled") : e === "select-checkout" ? z("select-checkout") : e === "forward-only" ? z("forward-only") : e === "same-day" ? z("same-day") : e === "multiple" ? V(z("multiple"), t ?? 1, "%d") : z("unavailable");
 		}
-		function Le(e) {
-			return T.value && !E.value ? Z(T.value, e) === "" : Ie(e);
+		function Ve(e) {
+			return T.value && !E.value ? Z(T.value, e) === "" : Be(e);
 		}
-		function Re(e, t, n) {
-			let r = Math.min(J(t), J(n)), i = Math.max(J(t), J(n)), a = J(e);
+		function He(e, t, n) {
+			let r = Math.min(Y(t), Y(n)), i = Math.max(Y(t), Y(n)), a = Y(e);
 			return a >= r && a <= i;
 		}
-		function ze(e, t) {
-			let n = W(e), r = G(n, -(y.startOfWeek === "monday" ? (n.getDay() + 6) % 7 : n.getDay()));
+		function Ue(e, t) {
+			let n = G(e), r = K(n, -(y.startOfWeek === "monday" ? (n.getDay() + 6) % 7 : n.getDay()));
 			return {
-				name: R("month-names", 12)[e.getMonth()] ?? "",
+				name: B("month-names", 12)[e.getMonth()] ?? "",
 				month: e.getMonth(),
 				year: e.getFullYear(),
 				id: `${e.getFullYear()}-${e.getMonth() + 1}`,
-				days: Array.from({ length: 42 }, (t, n) => Be(G(r, n), e)),
-				prevBtn: w.value ? t > 0 || De.value : t === 0 && De.value,
-				nextBtn: w.value ? t < F.value - 1 || Oe.value : t === F.value - 1 && Oe.value
+				days: Array.from({ length: 42 }, (t, n) => We(K(r, n), e)),
+				prevBtn: w.value ? t > 0 || ke.value : t === 0 && ke.value,
+				nextBtn: w.value ? t < Oe.value - 1 || Ae.value : t === Oe.value - 1 && Ae.value
 			};
 		}
-		function Be(e, t) {
-			let n = e.getMonth() === t.getMonth() && e.getFullYear() === t.getFullYear(), r = H(e), i = Ne(e), a = !!(T.value && !E.value && i && Z(T.value, e) === ""), o = !!(n && T.value && E.value && Re(e, T.value, E.value)), s = !!(n && T.value && !E.value && D.value && Re(e, T.value, D.value));
+		function We(e, t) {
+			let n = e.getMonth() === t.getMonth() && e.getFullYear() === t.getFullYear(), r = W(e), i = Le(e), a = !!(T.value && !E.value && i && Z(T.value, e) === ""), o = !!(n && T.value && E.value && He(e, T.value, E.value)), s = !!(n && T.value && !E.value && D.value && He(e, T.value, D.value));
 			return {
 				date: e,
-				type: n ? "visibleMonth" : Y(e, t) < 0 ? "lastMonth" : "nextMonth",
+				type: n ? "visibleMonth" : X(e, t) < 0 ? "lastMonth" : "nextMonth",
 				day: e.getDate(),
 				time: e.getTime(),
 				tabindex: O.value === r ? 0 : -1,
 				attributes: [],
 				isCurrentMonth: n,
-				isValid: n && Le(e),
-				isNoCheckIn: Pe(e),
-				isNoCheckOut: Fe(e),
-				isToday: r === we.value,
+				isValid: n && Ve(e),
+				isNoCheckIn: Re(e),
+				isNoCheckOut: ze(e),
+				isToday: r === Te.value,
 				isDisabled: i,
 				disabled: i,
 				isCheckOutEnabled: a,
-				isDayBeforeDisabledDate: Ne(G(e, 1)),
-				isCheckInOnly: Ie(e) && Fe(e),
-				isDayWithExtraText: ce.value.has(r),
-				isFirstDaySelected: r === (T.value ? H(T.value) : ""),
-				isLastDaySelected: r === (E.value ? H(E.value) : ""),
+				isDayBeforeDisabledDate: Le(K(e, 1)),
+				isCheckInOnly: Be(e) && ze(e),
+				isDayWithExtraText: we.value.has(r),
+				isFirstDaySelected: r === (T.value ? W(T.value) : ""),
+				isLastDaySelected: r === (E.value ? W(E.value) : ""),
 				isSelected: o,
 				isHovering: s,
 				isTmpValid: !0,
 				isTmp: !1
 			};
 		}
-		function Ve() {
-			let e = R("day-names-short", 7);
+		function Ge() {
+			let e = B("day-names-short", 7);
 			return y.startOfWeek === "monday" ? [...e.slice(1), e[0]] : e;
 		}
-		function He(e) {
-			let t = V(e.date, y.ariaDayFormat);
-			return e.isFirstDaySelected ? z(L("aria-selected-checkin"), t) : e.isLastDaySelected ? z(L("aria-selected-checkout"), t) : e.isSelected ? z(L("aria-selected"), t) : e.isValid ? z(L(T.value && !E.value ? "aria-choose-checkout" : "aria-choose-checkin"), t) : z(L("aria-disabled"), t);
+		function Ke(e) {
+			let t = U(e.date, y.ariaDayFormat);
+			return e.isFirstDaySelected ? V(z("aria-selected-checkin"), t) : e.isLastDaySelected ? V(z("aria-selected-checkout"), t) : e.isSelected ? V(z("aria-selected"), t) : e.isValid ? V(z(T.value && !E.value ? "aria-choose-checkout" : "aria-choose-checkin"), t) : V(z("aria-disabled"), t);
 		}
-		function Ue(e) {
+		function qe(e) {
 			if (!e.isCurrentMonth) return;
-			let t = B(e.date);
+			let t = H(e.date);
 			if (!T.value || E.value) {
-				if (!Ie(t)) return;
-				T.value = t, E.value = null, k.value = "", O.value = H(t), We();
+				if (!Be(t)) return;
+				T.value = t, E.value = null, k.value = "", O.value = W(t), Je();
 				return;
 			}
 			let n = Z(T.value, t);
@@ -813,91 +817,119 @@ var de = ["aria-label"], fe = ["aria-label"], pe = ["aria-label"], me = ["aria-l
 				k.value = n;
 				return;
 			}
-			let r = Y(T.value, t) <= 0 ? T.value : t, i = r === T.value ? t : T.value;
-			T.value = B(r), E.value = B(i), O.value = H(t), k.value = "", D.value = null, qe();
+			let r = X(T.value, t) <= 0 ? T.value : t, i = r === T.value ? t : T.value;
+			T.value = H(r), E.value = H(i), O.value = W(t), k.value = "", D.value = null, Ze();
 			let a = {
 				start: T.value.getTime(),
 				end: E.value.getTime()
 			};
-			b("selected", a), b("select", a), We();
+			b("selected", a), b("select", a), Je();
 		}
-		function We() {
-			let e = T.value ? V(T.value) : !1, t = E.value ? V(E.value) : !1;
+		function Je() {
+			let e = T.value ? U(T.value) : !1, t = E.value ? U(E.value) : !1;
 			b("update:startDate", e), b("update:endDate", t), b("change", {
 				start: e,
 				end: t
 			});
 		}
-		function Ge() {
-			T.value = null, E.value = null, D.value = null, k.value = "", We();
+		function Ye() {
+			T.value = null, E.value = null, D.value = null, k.value = "", Je();
 		}
-		function Ke(e, t) {
+		function Xe(e, t) {
 			if (w.value || !T.value || E.value || !t.isCurrentMonth) return;
-			D.value = B(t.date);
+			D.value = H(t.date);
 			let n = x.value?.getBoundingClientRect(), r = e.currentTarget;
 			if (!n || !r) return;
 			let i = r.getBoundingClientRect();
-			j.value = {
+			M.value = {
 				show: !0,
 				top: i.top - n.top - 40,
 				left: i.left - n.left,
 				width: i.width,
-				count: je(T.value, t.date),
+				count: Pe(T.value, t.date),
 				error: Z(T.value, t.date) !== ""
 			};
 		}
-		function qe() {
-			D.value = null, j.value.show = !1;
+		function Ze() {
+			D.value = null, M.value.show = !1;
 		}
-		async function Je(e) {
-			if (w.value && e > 0) return Xe(e - 1);
-			De.value && (A.value = K(A.value, -1), await c(), w.value && Xe(0));
+		async function Qe(e) {
+			if (w.value && e > 0) return et(e - 1);
+			ke.value && (A.value = q(A.value, -1), await c(), w.value && et(0));
 		}
-		async function Ye(e) {
-			if (w.value && e < I.value.length - 1) return Xe(e + 1);
-			Oe.value && (A.value = K(A.value, 1), await c(), w.value && Xe(Math.min(e, I.value.length - 1)));
+		async function $e(e) {
+			if (w.value && e < R.value.length - 1) return et(e + 1);
+			Ae.value && (A.value = q(A.value, 1), await c(), w.value && et(Math.min(e, R.value.length - 1)));
 		}
-		function Xe(e) {
+		function et(e) {
 			C.value[e]?.scrollIntoView({
-				behavior: Ze() ? "auto" : "smooth",
+				behavior: it() ? "auto" : "smooth",
 				block: "start"
 			});
 		}
-		function Ze() {
+		function tt(e) {
+			return Math.max(0, Math.min(De.value, J(P.value, e)));
+		}
+		async function nt() {
+			if (!I.value) return;
+			let e = A.value, t = tt(e);
+			ie.value = q(e, -t), await c();
+			let n = j.value, r = C.value[t];
+			if (!n || !r || !I.value || A.value !== e) return;
+			let i = n.scrollTop + r.getBoundingClientRect().top - n.getBoundingClientRect().top;
+			n.scrollTo({
+				top: i,
+				behavior: "instant"
+			});
+		}
+		async function rt() {
+			let e = j.value, t = C.value[0];
+			if (!I.value || !e || !t || e.scrollTop > 1) return;
+			let n = tt(L.value);
+			if (!n) return;
+			let r = t.getBoundingClientRect().top;
+			if (ie.value = q(L.value, -n), await c(), j.value !== e || !t.isConnected) return;
+			let i = e.scrollTop + t.getBoundingClientRect().top - r;
+			e.scrollTo({
+				top: i,
+				behavior: "instant"
+			});
+		}
+		function it() {
 			return typeof window < "u" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		}
-		function Qe(e, t) {
+		function at(e, t) {
 			e instanceof HTMLElement && (C.value[t] = e);
 		}
-		async function $e(e, t) {
+		async function ot(e, t) {
 			if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-				e.preventDefault(), Ue(t);
+				e.preventDefault(), qe(t);
 				return;
 			}
 			let n = null, r = y.startOfWeek === "monday" ? (t.date.getDay() + 6) % 7 : t.date.getDay();
-			e.key === "ArrowRight" && (n = G(t.date, 1)), e.key === "ArrowLeft" && (n = G(t.date, -1)), e.key === "ArrowDown" && (n = G(t.date, 7)), e.key === "ArrowUp" && (n = G(t.date, -7)), e.key === "Home" && (n = G(t.date, -r)), e.key === "End" && (n = G(t.date, 6 - r)), e.key === "PageUp" && (n = et(t.date, -1)), e.key === "PageDown" && (n = et(t.date, 1)), n && (e.preventDefault(), await tt(n));
+			e.key === "ArrowRight" && (n = K(t.date, 1)), e.key === "ArrowLeft" && (n = K(t.date, -1)), e.key === "ArrowDown" && (n = K(t.date, 7)), e.key === "ArrowUp" && (n = K(t.date, -7)), e.key === "Home" && (n = K(t.date, -r)), e.key === "End" && (n = K(t.date, 6 - r)), e.key === "PageUp" && (n = st(t.date, -1)), e.key === "PageDown" && (n = st(t.date, 1)), n && (e.preventDefault(), await ct(n));
 		}
-		function et(e, t) {
-			let n = K(e, t);
-			return new Date(n.getFullYear(), n.getMonth(), Math.min(e.getDate(), Ae(n).getDate()), 12);
+		function st(e, t) {
+			let n = q(e, t);
+			return new Date(n.getFullYear(), n.getMonth(), Math.min(e.getDate(), Ne(n).getDate()), 12);
 		}
-		async function tt(e) {
-			if (!X(e)) return;
-			let t = K(A.value, F.value - 1);
-			(q(A.value, e) < 0 || q(e, t) < 0) && (A.value = W(e)), O.value = H(e), await c(), x.value?.querySelector(`[data-date="${H(e)}"]`)?.focus();
+		async function ct(e) {
+			if (!Fe(e)) return;
+			let t = q(L.value, Oe.value - 1);
+			(J(L.value, e) < 0 || J(e, t) < 0) && (A.value = G(e), nt()), O.value = W(e), await c(), x.value?.querySelector(`[data-date="${W(e)}"]`)?.focus();
 		}
-		function nt() {
-			let e = Array.isArray(y.selectedDates) ? y.selectedDates : [], t = B(y.startDate || e[0]), n = B(y.endDate || e[1]);
-			T.value = t, E.value = t && n ? n : null, t && n && Y(t, n) > 0 && (T.value = n, E.value = t);
-			let r = T.value && X(T.value) ? T.value : N.value;
-			A.value = W(r), O.value = H(r), k.value = "";
+		function lt() {
+			let e = Array.isArray(y.selectedDates) ? y.selectedDates : [], t = H(y.startDate || e[0]), n = H(y.endDate || e[1]);
+			T.value = t, E.value = t && n ? n : null, t && n && X(t, n) > 0 && (T.value = n, E.value = t);
+			let r = T.value && Fe(T.value) ? T.value : P.value;
+			A.value = G(r), nt(), O.value = W(r), k.value = "";
 		}
 		function $() {
 			if (typeof window > "u") return;
 			let e = Number(y.singleMonthBreakpoint), t = y.singleMonthBreakpoint === !1 || !Number.isFinite(e) ? 768 : Math.max(320, e), n = x.value?.clientWidth || window.innerWidth;
 			w.value = Math.min(n, window.innerWidth) < t;
 		}
-		let rt = null;
+		let ut = null;
 		return ne(() => [
 			y.startDate,
 			y.endDate,
@@ -905,26 +937,26 @@ var de = ["aria-label"], fe = ["aria-label"], pe = ["aria-label"], me = ["aria-l
 			y.minDate,
 			y.maxDate,
 			y.format
-		], nt, {
+		], lt, {
 			deep: !0,
 			immediate: !0
-		}), ne(() => y.singleMonthBreakpoint, $), d(() => {
+		}), ne(() => y.singleMonthBreakpoint, $), ne(I, nt), d(() => {
 			C.value = [];
 		}), ee(() => {
-			$(), typeof ResizeObserver < "u" && x.value ? (rt = new ResizeObserver($), rt.observe(x.value)) : window.addEventListener("resize", $, { passive: !0 });
+			$(), typeof ResizeObserver < "u" && x.value ? (ut = new ResizeObserver($), ut.observe(x.value)) : window.addEventListener("resize", $, { passive: !0 });
 		}), te(() => {
-			rt?.disconnect(), window.removeEventListener("resize", $);
+			ut?.disconnect(), window.removeEventListener("resize", $);
 		}), re({
-			clear: Ge,
+			clear: Ye,
 			getValues: () => ({
-				start: T.value ? V(T.value) : !1,
-				end: E.value ? V(E.value) : !1
+				start: T.value ? U(T.value) : !1,
+				end: E.value ? U(E.value) : !1
 			}),
 			setRange: (e, t) => {
-				let n = B(e), r = B(t);
+				let n = H(e), r = H(t);
 				if (!n || !r) return !1;
 				let i = Z(n, r);
-				return i ? (k.value = i, !1) : (T.value = Y(n, r) <= 0 ? n : r, E.value = Y(n, r) <= 0 ? r : n, A.value = W(T.value), We(), !0);
+				return i ? (k.value = i, !1) : (T.value = X(n, r) <= 0 ? n : r, E.value = X(n, r) <= 0 ? r : n, A.value = G(T.value), nt(), Je(), !0);
 			}
 		}), (t, s) => (f(), r("section", {
 			ref_key: "root",
@@ -934,76 +966,79 @@ var de = ["aria-label"], fe = ["aria-label"], pe = ["aria-label"], me = ["aria-l
 				h_datepicker_mobile: w.value,
 				"h-datepicker--topbar-bottom": o.topbarPosition === "bottom"
 			}]),
-			"aria-label": L("aria-application")
+			"aria-label": z("aria-application")
 		}, [
-			j.value.show ? (f(), r("div", {
+			M.value.show ? (f(), r("div", {
 				key: 0,
-				class: l(["h-datepicker__popup h_datepicker_popup", { "h-datepicker__popup--error": j.value.error }]),
+				class: l(["h-datepicker__popup h_datepicker_popup", { "h-datepicker__popup--error": M.value.error }]),
 				style: u({
-					top: `${j.value.top}px`,
-					left: `${j.value.left}px`,
-					width: `${j.value.width}px`
+					top: `${M.value.top}px`,
+					left: `${M.value.left}px`,
+					width: `${M.value.width}px`
 				}),
 				role: "status"
 			}, [h(t.$slots, "popup", {
-				nights: j.value.count,
-				error: j.value.error
-			}, () => [a(g(j.value.count) + " " + g(j.value.count === 1 ? L("night") : L("nights")), 1)], !0)], 6)) : n("", !0),
+				nights: M.value.count,
+				error: M.value.error
+			}, () => [a(g(M.value.count) + " " + g(M.value.count === 1 ? z("night") : z("nights")), 1)], !0)], 6)) : n("", !0),
 			o.showTopbar ? (f(), r("div", {
 				key: 1,
 				class: l(["h-datepicker__topbar", { "h-datepicker__topbar--error": k.value }]),
 				"aria-live": "polite"
-			}, [i("span", null, g(ke.value), 1), T.value ? (f(), r("button", {
+			}, [i("span", null, g(je.value), 1), T.value ? (f(), r("button", {
 				key: 0,
 				type: "button",
 				class: "h-datepicker__clear",
-				"aria-label": L("aria-clear-button"),
-				onClick: Ge
-			}, g(L("clearButton")), 9, fe)) : n("", !0)], 2)) : n("", !0),
+				"aria-label": z("aria-clear-button"),
+				onClick: Ye
+			}, g(z("clearButton")), 9, de)) : n("", !0)], 2)) : n("", !0),
 			i("div", {
+				ref_key: "monthsViewport",
+				ref: j,
 				class: "h-datepicker__months h_datepicker_months",
-				"aria-label": L("aria-application")
-			}, [(f(!0), r(e, null, m(I.value, (c, u) => (f(), r("article", {
+				"aria-label": z("aria-application"),
+				onScrollPassive: rt
+			}, [(f(!0), r(e, null, m(R.value, (c, u) => (f(), r("article", {
 				key: c.id,
 				ref_for: !0,
-				ref: (e) => Qe(e, u),
+				ref: (e) => at(e, u),
 				class: l(["h-datepicker__month h_datepicker_month", {
-					h_datepicker_one_month_display: I.value.length === 1,
-					h_datepicker_two_month_display: I.value.length === 2,
+					h_datepicker_one_month_display: R.value.length === 1,
+					h_datepicker_two_month_display: R.value.length === 2,
 					"h_datepicker_month-1": u === 0,
 					"h_datepicker_month-2": u === 1
 				}]),
 				"aria-labelledby": `${S}-month-${c.id}`
-			}, [i("header", he, [
+			}, [i("header", me, [
 				i("button", {
 					type: "button",
 					class: l(["h-datepicker__month-control h_datepicker_month_control_btn", { "h-datepicker__month-control--hidden": !c.prevBtn }]),
 					disabled: !c.prevBtn,
-					"aria-label": L("aria-prev-month"),
-					onClick: (e) => Je(u)
-				}, [h(t.$slots, "prev", {}, () => [s[0] ||= i("span", { "aria-hidden": "true" }, "‹", -1)], !0)], 10, ge),
+					"aria-label": z("aria-prev-month"),
+					onClick: (e) => Qe(u)
+				}, [h(t.$slots, "prev", {}, () => [s[0] ||= i("span", { "aria-hidden": "true" }, "‹", -1)], !0)], 10, he),
 				i("h2", {
 					id: `${S}-month-${c.id}`,
 					class: "h-datepicker__month-title h_datepicker_month_control_item",
 					"aria-live": "polite"
-				}, [h(t.$slots, "month", { month: c }, () => [a(g(c.name) + " " + g(c.year), 1)], !0)], 8, _e),
+				}, [h(t.$slots, "month", { month: c }, () => [a(g(c.name) + " " + g(c.year), 1)], !0)], 8, ge),
 				i("button", {
 					type: "button",
 					class: l(["h-datepicker__month-control h_datepicker_month_control_btn", { "h-datepicker__month-control--hidden": !c.nextBtn }]),
 					disabled: !c.nextBtn,
-					"aria-label": L("aria-next-month"),
-					onClick: (e) => Ye(u)
-				}, [h(t.$slots, "next", {}, () => [s[1] ||= i("span", { "aria-hidden": "true" }, "›", -1)], !0)], 10, ve)
+					"aria-label": z("aria-next-month"),
+					onClick: (e) => $e(u)
+				}, [h(t.$slots, "next", {}, () => [s[1] ||= i("span", { "aria-hidden": "true" }, "›", -1)], !0)], 10, _e)
 			]), i("div", {
 				class: "h-datepicker__grid h_datepicker_month_box",
 				role: "grid",
 				"aria-labelledby": `${S}-month-${c.id}`
-			}, [(f(!0), r(e, null, m(Ve(), (e) => (f(), r("div", {
+			}, [(f(!0), r(e, null, m(Ge(), (e) => (f(), r("div", {
 				key: e,
 				class: "h-datepicker__weekday h_datepicker_week_name",
 				role: "columnheader"
 			}, [h(t.$slots, "weekday", { weekday: e }, () => [a(g(e), 1)], !0)]))), 128)), (f(!0), r(e, null, m(c.days, (e) => (f(), r("div", {
-				key: `${c.id}-${H(e.date)}`,
+				key: `${c.id}-${W(e.date)}`,
 				class: "h-datepicker__cell",
 				role: "gridcell",
 				"aria-selected": e.isSelected
@@ -1035,15 +1070,15 @@ var de = ["aria-label"], fe = ["aria-label"], pe = ["aria-label"], me = ["aria-l
 				}]),
 				"aria-disabled": !e.isValid,
 				tabindex: e.tabindex,
-				"data-date": H(e.date),
-				"aria-label": He(e),
-				onClick: (t) => Ue(e),
-				onKeydown: (t) => $e(t, e),
-				onPointerenter: (t) => Ke(t, e),
-				onPointerleave: qe
-			}, [h(t.$slots, "day", { day: e }, () => [i("span", null, g(e.day), 1), e.isDayWithExtraText && o.extraDayText ? (f(), r("small", Se, g(o.extraDayText(e)), 1)) : n("", !0)], !0)], 42, xe)) : (f(), r("span", Ce))], 8, be))), 128))], 8, ye)], 10, me))), 128))], 8, pe)
-		], 10, de));
+				"data-date": W(e.date),
+				"aria-label": Ke(e),
+				onClick: (t) => qe(e),
+				onKeydown: (t) => ot(t, e),
+				onPointerenter: (t) => Xe(t, e),
+				onPointerleave: Ze
+			}, [h(t.$slots, "day", { day: e }, () => [i("span", null, g(e.day), 1), e.isDayWithExtraText && o.extraDayText ? (f(), r("small", xe, g(o.extraDayText(e)), 1)) : n("", !0)], !0)], 42, be)) : (f(), r("span", Se))], 8, ye))), 128))], 8, ve)], 10, pe))), 128))], 40, fe)
+		], 10, ue));
 	}
-}), [["__scopeId", "data-v-6d098a24"]]);
+}), [["__scopeId", "data-v-bb1f45ac"]]);
 //#endregion
-export { we as default };
+export { Ce as default };
