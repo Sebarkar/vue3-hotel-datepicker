@@ -172,6 +172,12 @@ Example []
 - Default: `12`
 - Number of consecutive months rendered in the mobile scroller. Values are clamped from 2 to 24. A finite `maxDate` can reduce the rendered count.
 
+### mobileSwipeHistory
+
+- Type: Boolean
+- Default: false
+- When enabled, the mobile calendar opens at the selected check-in month. Swipe back to browse earlier selectable months. This option applies to the mobile month list.
+
 ### selectForward 
 - Type: `Boolean`
 - Default: `false`
